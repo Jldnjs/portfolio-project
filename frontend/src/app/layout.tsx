@@ -12,6 +12,26 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Portfolio | Backend & AI Engineer",
   description: "FastAPI + PostgreSQL + Next.js 기반 개발자 포트폴리오",
+  openGraph: {
+    title: "Portfolio | Backend & AI Engineer",
+    description: "FastAPI + PostgreSQL + Next.js 기반 개발자 포트폴리오",
+    type: "website",
+    locale: "ko_KR",
+    images: [
+      {
+        url: "/images/hero-avatar.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Portfolio Preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Portfolio | Backend & AI Engineer",
+    description: "FastAPI + PostgreSQL + Next.js 기반 개발자 포트폴리오",
+    images: ["/images/hero-avatar.jpg"],
+  },
 };
 
 export default function RootLayout({
