@@ -32,6 +32,13 @@ class Settings(BaseSettings):
     CHAT_RATE_LIMIT_PER_MINUTE: int = 15
     PORTFOLIO_CONTEXT_PATH: str = "app/data/portfolio_context.md"
 
+    # ── Contact / Notification ──────────────────
+    RESEND_API_KEY: str = ""
+    CONTACT_RECEIVER_EMAIL: str = ""
+    CONTACT_FROM_EMAIL: str = "Portfolio <onboarding@resend.dev>"
+    DISCORD_WEBHOOK_URL: str = ""
+    CONTACT_RATE_LIMIT_PER_MINUTE: int = 5
+
     # ── CORS ──────────────────────────────────────────
     # pydantic-settings v2에서 List[str] 환경변수는 JSON 형식이어야 해서
     # str로 받아 property에서 분리합니다 (예: "http://a,http://b")

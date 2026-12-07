@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { PROFILE } from "@/data/profile";
+import HireMeModal from "@/components/HireMeModal";
 
 const NAV_ITEMS = [
   { label: "Intro", href: "/", match: (path: string) => path === "/" },
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hireModalOpen, setHireModalOpen] = useState(false);
 
   return (
     <>
@@ -57,12 +59,13 @@ export default function Navbar() {
           })}
         </div>
         <div>
-          <Link
-            href="/resume"
-            className="inline-block bg-error-container text-on-error-container rounded-full px-6 py-2 font-body-base font-bold cute-button-shadow hover:scale-105 transition-transform duration-200 active:scale-95"
+          <button
+            type="button"
+            onClick={() => setHireModalOpen(true)}
+            className="inline-block bg-error-container text-on-error-container rounded-full px-6 py-2 font-body-base font-bold cute-button-shadow hover:scale-105 transition-transform duration-200 active:scale-95 cursor-pointer"
           >
-            Hire Me
-          </Link>
+            Contact
+          </button>
         </div>
       </nav>
 
@@ -107,13 +110,16 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <Link
-              href="/resume"
-              onClick={() => setMobileMenuOpen(false)}
-              className="bg-error-container text-on-error-container rounded-full px-6 py-2 font-body-base font-bold cute-button-shadow text-center mt-2"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setHireModalOpen(true);
+              }}
+              className="bg-error-container text-on-error-container rounded-full px-6 py-2 font-body-base font-bold cute-button-shadow text-center mt-2 cursor-pointer"
             >
-              Hire Me
-            </Link>
+              Contact
+            </button>
           </div>
         )}
       </header>
@@ -141,6 +147,11 @@ export default function Navbar() {
           </Link>
         </div>
       )}
+      {/* Hire Me 문의 모달 */}
+      <HireMeModal
+        isOpen={hireModalOpen}
+        onClose={() => setHireModalOpen(false)}
+      />
     </>
   );
 }

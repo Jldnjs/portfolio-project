@@ -19,7 +19,7 @@ interface ChatMessage {
 
 const SUGGESTED_QUESTIONS = [
   "어떤 기술 스택을 주로 사용하나요?",
-  "대표 토이 프로젝트를 소개해 주세요",
+  "대표 프로젝트를 소개해 주세요",
   "트러블슈팅 경험이 궁금해요",
   "경력과 이력서를 보고 싶어요",
 ];
@@ -154,7 +154,7 @@ export default function ChatPage() {
       id: "welcome",
       role: "assistant",
       content:
-        "안녕하세요! 포트폴리오 AI 어시스턴트입니다. 백엔드 경력, 기술 스택, 토이 프로젝트, 트러블슈팅 경험에 대해 궁금한 점을 편하게 질문해 주세요.",
+        "안녕하세요. 경력, 기술 스택, 주요 프로젝트와 트러블슈팅 경험 중 궁금한 점을 질문해 주세요.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -241,16 +241,15 @@ export default function ChatPage() {
           <div className="w-20 h-20 rounded-full overflow-hidden mb-3 border-4 border-surface-container cute-shadow">
             <img
               className="w-full h-full object-cover"
-              alt="A highly detailed portrait of a creative professional"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8qXmR7wbrNdwyoeK6FF63stmx4edAef0jqjTdI4SwPbzqmhifkaXI_WqX4CmHN3zvOpXHDgZ18OUILoMI94k0EYKCt3yCQjR8VAlnBvG41WhukBCDlro3RUlxZs_kS9XFxiQlfxTsybZibgvFv5-cAjQsr017MLRwB44wYsvhh6f2hMM5xEpbBRwIwMkWNEG_nJkCgfB7gWIfrRhNTDrS1H-a52IHIccx4DvjgE1B-i6ZmjRoLSkFgQ"
+              alt={PROFILE.name}
+              src={PROFILE.avatars.chat}
             />
           </div>
           <h1 className="font-headline-md text-headline-md text-primary">
-            Ask me anything
+            포트폴리오 Q&amp;A
           </h1>
           <p className="font-body-base text-body-base text-on-surface-variant text-center max-w-md">
-            이력서와 프로젝트 데이터를 바탕으로 답변하는 AI 어시스턴트입니다.
-            궁금한 점을 자유롭게 물어보세요.
+            경력과 프로젝트를 바탕으로 궁금한 점을 빠르게 확인해 드립니다.
           </p>
         </div>
 
@@ -347,7 +346,7 @@ export default function ChatPage() {
             onChange={(e) => setInput(e.target.value)}
             disabled={isLoading}
             className="flex-1 bg-transparent border-none focus:outline-none focus:ring-0 text-body-base font-body-base text-on-surface placeholder:text-outline p-2 h-12"
-            placeholder="기술 스택, 토이 프로젝트, 경력에 대해 물어보세요..."
+            placeholder="경력, 기술 스택, 프로젝트에 대해 물어보세요..."
             type="text"
           />
           <button
