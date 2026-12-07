@@ -5,11 +5,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        # Docker Compose가 env_file로 환경변수를 주입하므로 env_file 설정 불필요
-        # 로컬 직접 실행 시에는 .env 파일을 직접 export 하거나 아래 주석 해제
-        # env_file=".env",
+        # 로컬 venv 실행 시 루트 .env를 읽고, Docker Compose에서는 주입된 환경변수를 우선 사용합니다.
+        env_file=("../.env", ".env"),
         env_file_encoding="utf-8",
         case_sensitive=True,
+        extra="ignore",
     )
 
     # ── 프로젝트 정보 ──────────────────────────
@@ -28,7 +28,7 @@ class Settings(BaseSettings):
 
     # ── AI / Gemini LLM ────────────────────────
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     CHAT_RATE_LIMIT_PER_MINUTE: int = 15
     PORTFOLIO_CONTEXT_PATH: str = "app/data/portfolio_context.md"
 

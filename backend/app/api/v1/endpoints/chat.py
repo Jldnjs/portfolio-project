@@ -55,6 +55,7 @@ async def chat_with_portfolio_ai(
         )
     except Exception as exc:
         logger.warning("Failed to persist chat log to DB: %s", exc)
+        await db.rollback()
 
     return ChatResponse(
         reply=reply,

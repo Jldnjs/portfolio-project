@@ -179,6 +179,9 @@ export default function ChatPage() {
     setInput("");
     setIsLoading(true);
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
     try {
       const apiUrl =
         process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -186,7 +189,9 @@ export default function ChatPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: trimmed }),
+        signal: controller.signal,
       });
+      clearTimeout(timeoutId);
 
       if (response.ok) {
         const data = await response.json();
@@ -203,7 +208,8 @@ export default function ChatPage() {
         return;
       }
     } catch {
-      // 백엔드 미실행 시 로컬 포트폴리오 데이터 기반 응답으로 자연스럽게 폴백
+      clearTimeout(timeoutId);
+      // 백엔드 미실행 또는 타임아웃 시 로컬 포트폴리오 데이터 기반 응답으로 폴백
     }
 
     setTimeout(() => {

@@ -44,3 +44,4 @@ frontend/src/data/projects.ts
 frontend/public/images/hero-avatar.jpg
 frontend/public/images/projects/
 backend/app/data/portfolio_context.md
+server-env-guide.txt

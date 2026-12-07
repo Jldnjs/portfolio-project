@@ -131,6 +131,14 @@ async def generate_portfolio_reply(question: str) -> Tuple[str, list[ChatLinkSch
             headers={"x-goog-api-key": api_key},
             json=payload,
         )
+        # 기존 모델(예: gemini-2.5-flash)이 404 지원 종료된 경우 최신 기본 모델로 1회 재시도
+        if response.status_code == 404 and settings.GEMINI_MODEL != "gemini-3.5-flash-lite":
+            fallback_model_url = GEMINI_API_URL.format(model="gemini-3.5-flash-lite")
+            response = await client.post(
+                fallback_model_url,
+                headers={"x-goog-api-key": api_key},
+                json=payload,
+            )
         response.raise_for_status()
         data = response.json()
 
