@@ -78,14 +78,26 @@ export default function ProjectListPage() {
             className="bg-surface rounded-[2rem] p-6 shadow-ambient-warm hover:-translate-y-2 hover:shadow-xl transition-all duration-300 group cursor-pointer flex flex-col"
           >
             <div
-              className={`rounded-2xl overflow-hidden mb-6 h-44 relative flex items-center justify-center ${project.heroAccentClass}`}
+              className={`rounded-2xl overflow-hidden mb-6 h-44 relative flex items-center justify-center ${
+                project.logoImage ? "bg-white p-6" : project.heroAccentClass
+              }`}
             >
-              <span
-                className="material-symbols-outlined text-[72px] group-hover:scale-110 transition-transform duration-300"
-                style={{ fontVariationSettings: "'FILL' 1" }}
-              >
-                {project.heroIcon}
-              </span>
+              {project.logoImage ? (
+                <div className="w-56 h-24 flex items-center justify-center">
+                  <img
+                    src={project.logoImage}
+                    alt={project.title}
+                    className="max-h-20 max-w-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              ) : (
+                <span
+                  className="material-symbols-outlined text-[72px] group-hover:scale-110 transition-transform duration-300"
+                  style={{ fontVariationSettings: "'FILL' 1" }}
+                >
+                  {project.heroIcon}
+                </span>
+              )}
               <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-label-caps font-label-caps text-primary">
                 {project.categoryTag}
               </div>

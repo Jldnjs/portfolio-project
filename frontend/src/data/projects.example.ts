@@ -35,6 +35,7 @@ export interface ProjectItem {
   category: ProjectCategory;
   categoryTag: string;
   icon: string;
+  logoImage?: string;
   summary: string;
   heroIcon: string;
   heroAccentClass: string;

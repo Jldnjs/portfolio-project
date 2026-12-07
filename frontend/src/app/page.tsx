@@ -143,189 +143,93 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* 1. Card 1 (PROJECTS[0] - VOC-OPS-MSA) */}
-          {featuredMain && (
-            <Link
-              href={`/project/${featuredMain.slug}`}
-              className="bg-secondary-container/30 rounded-[2rem] p-8 cute-shadow flex flex-col justify-between group hover:bg-secondary-container/50 transition-colors"
-            >
-              <div>
-                <div className="flex justify-between items-start mb-4">
-                  <div className="w-14 h-14 rounded-full bg-surface flex items-center justify-center text-primary cute-shadow">
+          {[
+            {
+              project: featuredMain,
+              cardBg:
+                "bg-secondary-container/30 hover:bg-secondary-container/50",
+              iconText: "text-primary",
+              tagClass: "text-primary bg-primary-fixed",
+            },
+            {
+              project: projectSecond,
+              cardBg: "bg-primary-fixed/40 hover:bg-primary-fixed/60",
+              iconText: "text-primary",
+              tagClass: "text-primary bg-surface",
+            },
+            {
+              project: projectThird,
+              cardBg: "bg-tertiary-fixed/40 hover:bg-tertiary-fixed/60",
+              iconText: "text-tertiary",
+              tagClass: "text-tertiary bg-surface",
+            },
+            {
+              project: projectFourth,
+              cardBg: "bg-error-container/30 hover:bg-error-container/50",
+              iconText: "text-primary",
+              tagClass: "text-primary bg-surface",
+            },
+          ]
+            .filter((item) => Boolean(item.project))
+            .map(({ project, cardBg, iconText, tagClass }) => (
+              <Link
+                key={project.slug}
+                href={`/project/${project.slug}`}
+                className={`${cardBg} rounded-[2rem] p-8 cute-shadow flex flex-col justify-between group transition-colors`}
+              >
+                <div>
+                  <div className="flex justify-between items-start mb-4 gap-3">
+                    {project.logoImage ? (
+                      <div className="w-40 h-14 px-4 py-2 rounded-2xl bg-white flex items-center justify-center cute-shadow shrink-0">
+                        <img
+                          src={project.logoImage}
+                          alt={project.title}
+                          className="max-h-9 max-w-full w-auto h-auto object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className={`w-14 h-14 rounded-full bg-surface flex items-center justify-center ${iconText} cute-shadow`}
+                      >
+                        <span
+                          className="material-symbols-outlined"
+                          style={{
+                            fontSize: "28px",
+                            fontVariationSettings: "'FILL' 1",
+                          }}
+                        >
+                          {project.icon}
+                        </span>
+                      </div>
+                    )}
                     <span
-                      className="material-symbols-outlined"
-                      style={{
-                        fontSize: "28px",
-                        fontVariationSettings: "'FILL' 1",
-                      }}
+                      className={`font-label-caps text-label-caps ${tagClass} px-3 py-1 rounded-full shrink-0`}
                     >
-                      {featuredMain.icon}
+                      {project.categoryTag}
                     </span>
                   </div>
-                  <span className="font-label-caps text-label-caps text-primary bg-primary-fixed px-3 py-1 rounded-full">
-                    {featuredMain.categoryTag}
-                  </span>
+                  <h3 className="font-headline-md text-2xl text-on-surface font-bold mb-1">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs font-bold text-secondary mb-3">
+                    {project.subtitle} · {project.period}
+                  </p>
+                  <p className="font-body-base text-sm text-on-surface-variant mb-6 leading-relaxed">
+                    {project.summary}
+                  </p>
                 </div>
-                <h3 className="font-headline-md text-2xl text-on-surface font-bold mb-1">
-                  {featuredMain.title}
-                </h3>
-                <p className="text-xs font-bold text-secondary mb-3">
-                  {featuredMain.subtitle} · {featuredMain.period}
-                </p>
-                <p className="font-body-base text-sm text-on-surface-variant mb-6 leading-relaxed">
-                  {featuredMain.summary}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {featuredMain.techStack.slice(0, 5).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 bg-surface text-on-surface rounded-full text-xs font-semibold"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </Link>
-          )}
-
-          {/* 2. Card 2 (PROJECTS[1] - Leo-PLLM) */}
-          {projectSecond && (
-            <Link
-              href={`/project/${projectSecond.slug}`}
-              className="bg-primary-fixed/40 rounded-[2rem] p-8 cute-shadow flex flex-col justify-between group hover:bg-primary-fixed/60 transition-colors"
-            >
-              <div>
-                <div className="flex justify-between items-start mb-4">
-                  <div className="w-14 h-14 rounded-full bg-surface flex items-center justify-center text-primary cute-shadow">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.slice(0, 5).map((tech) => (
                     <span
-                      className="material-symbols-outlined"
-                      style={{
-                        fontSize: "28px",
-                        fontVariationSettings: "'FILL' 1",
-                      }}
+                      key={tech}
+                      className="px-2.5 py-1 bg-surface text-on-surface rounded-full text-xs font-semibold"
                     >
-                      {projectSecond.icon}
+                      {tech}
                     </span>
-                  </div>
-                  <span className="font-label-caps text-label-caps text-primary bg-surface px-3 py-1 rounded-full">
-                    {projectSecond.categoryTag}
-                  </span>
+                  ))}
                 </div>
-                <h3 className="font-headline-md text-2xl text-on-surface font-bold mb-1">
-                  {projectSecond.title}
-                </h3>
-                <p className="text-xs font-bold text-secondary mb-3">
-                  {projectSecond.subtitle} · {projectSecond.period}
-                </p>
-                <p className="font-body-base text-sm text-on-surface-variant mb-6 leading-relaxed">
-                  {projectSecond.summary}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {projectSecond.techStack.slice(0, 5).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 bg-surface text-on-surface rounded-full text-xs font-semibold"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </Link>
-          )}
-
-          {/* 3. Card 3 (PROJECTS[2] - 스쿨프렌즈) */}
-          {projectThird && (
-            <Link
-              href={`/project/${projectThird.slug}`}
-              className="bg-tertiary-fixed/40 rounded-[2rem] p-8 cute-shadow flex flex-col justify-between group hover:bg-tertiary-fixed/60 transition-colors"
-            >
-              <div>
-                <div className="flex justify-between items-start mb-4">
-                  <div className="w-14 h-14 rounded-full bg-surface flex items-center justify-center text-tertiary cute-shadow">
-                    <span
-                      className="material-symbols-outlined"
-                      style={{
-                        fontSize: "28px",
-                        fontVariationSettings: "'FILL' 1",
-                      }}
-                    >
-                      {projectThird.icon}
-                    </span>
-                  </div>
-                  <span className="font-label-caps text-label-caps text-tertiary bg-surface px-3 py-1 rounded-full">
-                    {projectThird.categoryTag}
-                  </span>
-                </div>
-                <h3 className="font-headline-md text-2xl text-on-surface font-bold mb-1">
-                  {projectThird.title}
-                </h3>
-                <p className="text-xs font-bold text-secondary mb-3">
-                  {projectThird.subtitle} · {projectThird.period}
-                </p>
-                <p className="font-body-base text-sm text-on-surface-variant mb-6 leading-relaxed">
-                  {projectThird.summary}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {projectThird.techStack.slice(0, 5).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 bg-surface text-on-surface rounded-full text-xs font-semibold"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </Link>
-          )}
-
-          {/* 4. Card 4 (PROJECTS[3] - AI 백엔드 포트폴리오 플랫폼) */}
-          {projectFourth && (
-            <Link
-              href={`/project/${projectFourth.slug}`}
-              className="bg-error-container/30 rounded-[2rem] p-8 cute-shadow flex flex-col justify-between group hover:bg-error-container/50 transition-colors"
-            >
-              <div>
-                <div className="flex justify-between items-start mb-4">
-                  <div className="w-14 h-14 rounded-full bg-surface flex items-center justify-center text-primary cute-shadow">
-                    <span
-                      className="material-symbols-outlined"
-                      style={{
-                        fontSize: "28px",
-                        fontVariationSettings: "'FILL' 1",
-                      }}
-                    >
-                      {projectFourth.icon}
-                    </span>
-                  </div>
-                  <span className="font-label-caps text-label-caps text-primary bg-surface px-3 py-1 rounded-full">
-                    {projectFourth.categoryTag}
-                  </span>
-                </div>
-                <h3 className="font-headline-md text-2xl text-on-surface font-bold mb-1">
-                  {projectFourth.title}
-                </h3>
-                <p className="text-xs font-bold text-secondary mb-3">
-                  {projectFourth.subtitle} · {projectFourth.period}
-                </p>
-                <p className="font-body-base text-sm text-on-surface-variant mb-6 leading-relaxed">
-                  {projectFourth.summary}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {projectFourth.techStack.slice(0, 5).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 bg-surface text-on-surface rounded-full text-xs font-semibold"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </Link>
-          )}
+              </Link>
+            ))}
         </div>
       </section>
     </main>

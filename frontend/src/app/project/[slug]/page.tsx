@@ -55,6 +55,15 @@ export default async function ProjectDetailPage({
 
       {/* Hero Section */}
       <section className="flex flex-col items-center text-center mb-stack-lg pt-stack-sm">
+        {project.logoImage && (
+          <div className="w-56 h-16 bg-white px-5 py-2.5 rounded-2xl shadow-cute mb-stack-sm border border-outline-variant/20 flex items-center justify-center">
+            <img
+              src={project.logoImage}
+              alt={project.title}
+              className="max-h-11 max-w-full w-auto h-auto object-contain"
+            />
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-stack-sm">
           <span className="bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps px-4 py-2 rounded-full inline-block shadow-cute">
             {project.badge}
