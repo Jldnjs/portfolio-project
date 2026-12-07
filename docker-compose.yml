@@ -33,8 +33,6 @@ services:
     restart: unless-stopped
     env_file:
       - .env
-    volumes:
-      - ./backend:/app   # Hot reload (개발용)
     ports:
       - "8000:8000"
     networks:
@@ -42,7 +40,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
 
   # ──────────────────────────────────────────
   # Next.js Frontend
@@ -51,15 +49,10 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-      target: dev
     container_name: portfolio_frontend
     restart: unless-stopped
     environment:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
-    volumes:
-      - ./frontend:/app          # Hot reload (개발용)
-      - /app/node_modules        # node_modules는 컨테이너 것 사용
-      - /app/.next               # .next 캐시도 컨테이너 것 사용
     ports:
       - "3000:3000"
     networks:

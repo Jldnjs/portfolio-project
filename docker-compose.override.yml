@@ -1,0 +1,16 @@
+# 로컬 개발 시 'docker compose up' 실행하면 자동으로 함께 적용됩니다.
+# 프로덕션 배포('-f docker-compose.yml -f docker-compose.prod.yml') 시에는 무시됩니다.
+
+services:
+  backend:
+    volumes:
+      - ./backend:/app   # Hot reload (개발용)
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build:
+      target: dev
+    volumes:
+      - ./frontend:/app          # Hot reload (개발용)
+      - /app/node_modules        # node_modules는 컨테이너 것 사용
+      - /app/.next               # .next 캐시도 컨테이너 것 사용

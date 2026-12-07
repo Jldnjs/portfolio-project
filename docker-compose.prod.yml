@@ -6,8 +6,7 @@ services:
 
   backend:
     restart: always
-    volumes: []   # bind mount 제거 (소스 이미지 안에 내장됨)
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
 
   frontend:
     build:
@@ -15,7 +14,6 @@ services:
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
     restart: always
-    volumes: []   # bind mount 제거
     environment:
       NODE_ENV: production
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
