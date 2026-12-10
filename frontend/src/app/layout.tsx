@@ -10,6 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.jiwon-port.site"
+  ),
   title: "Portfolio | Backend & AI Engineer",
   description: "FastAPI + PostgreSQL + Next.js 기반 개발자 포트폴리오",
   openGraph: {

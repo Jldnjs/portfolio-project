@@ -41,7 +41,7 @@ async def send_contact_notifications(
             "reply_to": sender_email,
             "subject": f"[포트폴리오 문의] [{category}] {sender_name}",
             "html": (
-                f"<h3>포트폴리오 Hire Me 문의가 도착했습니다.</h3>"
+                f"<h3>포트폴리오 문의가 도착했습니다.</h3>"
                 f"<p><strong>유형:</strong> {safe_category}</p>"
                 f"<p><strong>보낸 분:</strong> {safe_name} ({safe_email})</p>"
                 f"<hr/>"
@@ -63,7 +63,7 @@ async def send_contact_notifications(
     if settings.DISCORD_WEBHOOK_URL.strip():
         discord_payload = {
             "content": (
-                f"**[포트폴리오 Hire Me 문의]**\n"
+                f"**[포트폴리오 문의]**\n"
                 f"- 유형: {category}\n"
                 f"- 보낸 분: {sender_name} ({sender_email})\n"
                 f"- 내용:\n{message}"
