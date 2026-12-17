@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
 
@@ -285,8 +287,105 @@ export default function ChatPage() {
                   </span>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <div className="bg-secondary-fixed text-on-secondary-fixed p-4 rounded-2xl rounded-tl-sm shadow-sm font-body-base text-body-base whitespace-pre-line">
-                    {msg.content}
+                  <div className="bg-secondary-fixed text-on-secondary-fixed p-4 rounded-2xl rounded-tl-sm shadow-sm font-body-base text-body-base space-y-2 leading-relaxed">
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        p: ({ children }) => (
+                          <p className="leading-relaxed">{children}</p>
+                        ),
+                        h1: ({ children }) => (
+                          <h3 className="font-bold text-base text-primary pt-1">
+                            {children}
+                          </h3>
+                        ),
+                        h2: ({ children }) => (
+                          <h3 className="font-bold text-base text-primary pt-1">
+                            {children}
+                          </h3>
+                        ),
+                        h3: ({ children }) => (
+                          <h4 className="font-bold text-sm text-primary pt-1">
+                            {children}
+                          </h4>
+                        ),
+                        ul: ({ children }) => (
+                          <ul className="list-disc pl-5 space-y-1">
+                            {children}
+                          </ul>
+                        ),
+                        ol: ({ children }) => (
+                          <ol className="list-decimal pl-5 space-y-1">
+                            {children}
+                          </ol>
+                        ),
+                        li: ({ children }) => (
+                          <li className="leading-relaxed">{children}</li>
+                        ),
+                        strong: ({ children }) => (
+                          <strong className="font-bold text-primary">
+                            {children}
+                          </strong>
+                        ),
+                        code: ({ className, children, ...props }) => {
+                          const isBlock = Boolean(className?.includes("language-"));
+                          if (isBlock) {
+                            return (
+                              <code className="font-mono text-xs" {...props}>
+                                {children}
+                              </code>
+                            );
+                          }
+                          return (
+                            <code
+                              className="bg-surface-container-lowest/80 text-primary px-1.5 py-0.5 rounded text-[0.875em] font-mono"
+                              {...props}
+                            >
+                              {children}
+                            </code>
+                          );
+                        },
+                        pre: ({ children }) => (
+                          <pre className="bg-surface-container-lowest text-on-surface p-3 rounded-xl overflow-x-auto text-xs border border-outline-variant/30">
+                            {children}
+                          </pre>
+                        ),
+                        blockquote: ({ children }) => (
+                          <blockquote className="border-l-2 border-primary/40 pl-3 opacity-90">
+                            {children}
+                          </blockquote>
+                        ),
+                        a: ({ href, children }) => (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary underline underline-offset-2 hover:opacity-80"
+                          >
+                            {children}
+                          </a>
+                        ),
+                        table: ({ children }) => (
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-xs border-collapse border border-outline-variant/40">
+                              {children}
+                            </table>
+                          </div>
+                        ),
+                        th: ({ children }) => (
+                          <th className="border border-outline-variant/40 bg-surface-container-lowest/60 px-2 py-1 text-left font-bold">
+                            {children}
+                          </th>
+                        ),
+                        td: ({ children }) => (
+                          <td className="border border-outline-variant/40 px-2 py-1">
+                            {children}
+                          </td>
+                        ),
+                      }}
+                    >
+                      {msg.content}
+                    </ReactMarkdown>
                   </div>
                   {msg.links && msg.links.length > 0 && (
                     <div className="flex flex-wrap gap-2">
